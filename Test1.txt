@@ -1,0 +1,351 @@
+SECTION A
+Answer All Questions in this section
+
+Each question carries 2 marks.
+
+1)	Write a C++ statement that computes the kinetic energy KE = ½mv² using variables m and v.
+double KE = 0.5 * m * v * v;
+
+2)	Write MATLAB code to generate 200 points between 0 and 5.
+x = linspace(0, 5, 200);
+
+3)	Write a C++ while loop that computes the product of the integers from 1 to 10.
+long long product = 1;
+int i = 1;
+while (i <= 10) {
+    product *= i;
+    i++;
+}
+
+4)	Write MATLAB code to evaluate y = 5*exp(-0.2*t).*sin(t) at t = 0:0.1:20.
+t = 0:0.1:20;
+y = 5*exp(-0.2*t).*sin(t);
+
+5)	Write a C++ array declaration for 15 doubles, all initialised to zero.
+double readings[15] = {0};
+
+6)	Write MATLAB code to compute the inverse of matrix B = [4 7; 2 6].
+B = [4 7; 2 6];
+Binv = inv(B)
+
+7)	Write a C++ function prototype for a function that returns the number of negative values in an integer array.
+int countNegative(int arr[], int n);
+
+8)	Write MATLAB code to plot y = x.^2 .* exp(-x) for 0 ≤ x ≤ 10.
+x = 0:0.05:10;
+plot(x, x.^2 .* exp(-x))
+
+9)	Write a C++ statement that reads an integer n from an open input file stream named inFile.
+inFile >> n;
+
+10)	Write MATLAB code to find the roots of 2x^3 + 3x^2 – 8x + 3.
+r = roots([2 3 -8 3])     % roots: -3, 1, 0.5
+
+
+SECTION B (40 marks)
+Answer All Questions in this section
+
+Question 1 – C++ Linear System Solver (10 marks)
+Write a C++ program that solves the system
+2x + 3y = 13,  4x − y = 5
+
+Model solution:
+#include <iostream>
+using namespace std;
+ 
+int main() {
+    // System: 2x + 3y = 13
+    //         4x -  y = 5
+    double a1 = 2, b1 = 3, c1 = 13;
+    double a2 = 4, b2 = -1, c2 = 5;
+ 
+    double D  = a1 * b2 - a2 * b1;     // main determinant
+    double Dx = c1 * b2 - c2 * b1;     // replace x-column with constants
+    double Dy = a1 * c2 - a2 * c1;     // replace y-column with constants
+ 
+    if (D == 0) {
+        cout << "No unique solution (D = 0)." << endl;
+        return 1;
+    }
+ 
+    double x = Dx / D;
+    double y = Dy / D;
+ 
+    cout << "D = " << D << ", Dx = " << Dx << ", Dy = " << Dy << endl;
+    cout << "x = " << x << endl;
+    cout << "y = " << y << endl;
+    return 0;
+}
+ 
+// Output: x = 2, y = 3
+
+Marking guide: Coefficients (2) · D (2) · Dx and Dy (4) · division and output (2). Award 1 mark for a D = 0 check.
+
+Question 2 – MATLAB Polynomial Evaluation (10 marks)
+Write MATLAB code that:
+•	defines the polynomial h(x) = x³ − 3x² − 9x + 5
+•	evaluates it for x = -4:0.1:6
+•	plots the graph
+•	marks the turning points using MATLAB’s fzero on the derivative
+
+Model solution: 
+
+p  = [1 -3 -9 5];
+dp = polyder(p);                     % 3x^2 - 6x - 9
+ 
+x = -4:0.1:6;
+y = polyval(p, x);
+ 
+f  = @(x) polyval(dp, x);
+x1 = fzero(f, -2);                   % turning point near x = -1
+x2 = fzero(f, 4);                    % turning point near x = 3
+xt = [x1 x2];
+yt = polyval(p, xt);                 % y = 10 and y = -22
+ 
+plot(x, y, 'b-', 'LineWidth', 1.5);
+hold on;
+plot(xt, yt, 'ro', 'MarkerSize', 8, 'LineWidth', 2);
+xlabel('x'); ylabel('h(x)');
+title('h(x) = x^3 - 3x^2 - 9x + 5');
+grid on;
+hold off;
+
+Marking guide: Polynomial and polyval (2) · derivative (2) · fzero with sensible starting guesses (3) · plot (2) · mark turning points (1)
+
+Question 3 – C++ Arrays and File Output (10 marks)
+Write a C++ program that:
+•	stores 10 flow-rate readings in an array
+•	finds the maximum using a function
+•	writes all readings and the maximum to "flow_report.txt"
+
+Model solution:
+#include <iostream>
+#include <fstream>
+using namespace std;
+ 
+double maxValue(double arr[], int n) {
+    double m = arr[0];
+    for (int i = 1; i < n; i++)
+        if (arr[i] > m)
+            m = arr[i];
+    return m;
+}
+ 
+int main() {
+    double flow[10] = {12.5, 14.2, 13.8, 15.1, 12.9,
+                       16.4, 14.7, 13.3, 15.8, 14.0};
+ 
+    double maxFlow = maxValue(flow, 10);
+ 
+    ofstream outFile("flow_report.txt");
+    outFile << "Flow-rate readings (L/s):" << endl;
+    for (int i = 0; i < 10; i++)
+        outFile << "Reading " << i + 1 << ": " << flow[i] << endl;
+    outFile << "Maximum flow rate = " << maxFlow << endl;
+    outFile.close();
+ 
+    cout << "Report written to flow_report.txt" << endl;
+    return 0;
+}
+
+Marking guide: Array (2) · maxValue function (3) · file open/close (2) · writing readings in a loop and the maximum (3)
+
+Question 4 – MATLAB Graphing & Computation (10 marks)
+Write MATLAB code that:
+•	defines the functions
+y₁ = 2x + 1,  y₂ = x² − 2
+•	plots both on the same graph
+•	computes intersection points numerically
+•	marks them on the plot
+
+Model solution:
+x  = -4:0.05:5;
+y1 = 2*x + 1;
+y2 = x.^2 - 2;
+ 
+% Intersection: x^2 - 2 = 2x + 1  ->  x^2 - 2x - 3 = 0
+xi = roots([1 -2 -3]);               % xi = 3 and -1
+yi = 2*xi + 1;                       % yi = 7 and -1
+ 
+plot(x, y1, 'b', x, y2, 'g', 'LineWidth', 1.5);
+hold on;
+plot(xi, yi, 'ro', 'MarkerSize', 10, 'LineWidth', 2);
+xlabel('x'); ylabel('y');
+legend('y_1 = 2x + 1', 'y_2 = x^2 - 2', 'Intersections');
+grid on;
+hold off;
+
+Marking guide: Both functions with .^ (2) · plot both (2) · numerical intersection via roots or fzero (4) · mark points (2)
+
+SECTION C (40 marks)
+Answer ONE question.
+
+Question 5 – C++ Polynomial Table Generator (40 marks)
+Write a C++ program that:
+•	generates x‑values from 0 to 15
+•	computes p(x) = 2x² − 5x + 3
+•	stores results in two arrays
+•	writes a formatted table to "poly_table.txt"
+•	prints the smallest computed value and the x-value where it occurs
+
+Model solution:
+#include <iostream>
+#include <fstream>
+#include <iomanip>
+using namespace std;
+ 
+int main() {
+    const int N = 16;            // x = 0, 1, ..., 15
+    int x[N];
+    double p[N];
+ 
+    for (int i = 0; i < N; i++) {
+        x[i] = i;
+        p[i] = 2.0 * x[i] * x[i] - 5.0 * x[i] + 3.0;
+    }
+ 
+    ofstream outFile("poly_table.txt");
+    outFile << setw(6) << "x" << setw(12) << "p(x)" << endl;
+    outFile << "------------------" << endl;
+    for (int i = 0; i < N; i++)
+        outFile << setw(6) << x[i] << setw(12) << fixed
+                << setprecision(1) << p[i] << endl;
+    outFile.close();
+ 
+    int iMin = 0;
+    for (int i = 1; i < N; i++)
+        if (p[i] < p[iMin])
+            iMin = i;
+ 
+    cout << "Smallest value p(x) = " << p[iMin]
+         << " at x = " << x[iMin] << endl;
+    return 0;
+}
+ 
+// Output: Smallest value p(x) = 0.0 at x = 1
+
+Marking guide: Arrays (6) · generating x and p(x) (10) · formatted table with setw/header (12) · min search with index (8) · output (4)
+
+Question 6 – MATLAB Engineering Simulation (40 marks)
+Write MATLAB code that:
+•	defines the damped oscillation
+x(t) = 5e^(−0.3t) cos(2t)
+•	computes values for t = 0:0.01:15
+•	finds the maximum and minimum displacement
+•	plots the function together with the envelope ±5e^(−0.3t) as dashed lines
+•	marks the maximum and minimum points
+•	prints the values and times of maximum and minimum displacement
+
+Model solution:
+t = 0:0.01:15;
+x = 5*exp(-0.3*t).*cos(2*t);
+env = 5*exp(-0.3*t);
+ 
+[xMax, iMax] = max(x);               % 5 at t = 0
+[xMin, iMin] = min(x);               % about -3.16 at t = 1.50
+ 
+plot(t, x, 'b-', 'LineWidth', 1.5);
+hold on;
+plot(t, env, 'k--', t, -env, 'k--');
+plot(t(iMax), xMax, 'r^', 'MarkerSize', 10, 'LineWidth', 2);
+plot(t(iMin), xMin, 'rv', 'MarkerSize', 10, 'LineWidth', 2);
+xlabel('Time t (s)');
+ylabel('Displacement x (m)');
+title('Damped oscillation');
+legend('x(t)', 'Envelope', '', 'Maximum', 'Minimum');
+grid on;
+hold off;
+ 
+fprintf('Maximum displacement = %.3f m at t = %.2f s\n', xMax, t(iMax));
+fprintf('Minimum displacement = %.3f m at t = %.2f s\n', xMin, t(iMin));
+
+Marking guide: Time vector and x(t) with .* (8) · max/min with indices (8) · plot (6) · envelope lines (6) · markers (6) · printed output (6)
+
+Question 7 – C++ File Reading & Analysis (40 marks)
+Write a C++ program that:
+•	reads 60 numbers from "readings.txt"
+•	stores them in an array
+•	computes the average, maximum and minimum
+•	prints all three values
+•	writes all values below the average to "below_avg.txt" and prints how many were written
+
+Model solution:
+#include <iostream>
+#include <fstream>
+using namespace std;
+ 
+int main() {
+    const int N = 60;
+    double data[N];
+ 
+    ifstream inFile("readings.txt");
+    if (!inFile) {
+        cout << "Error: cannot open readings.txt" << endl;
+        return 1;
+    }
+    for (int i = 0; i < N; i++)
+        inFile >> data[i];
+    inFile.close();
+ 
+    double sum = 0, maxV = data[0], minV = data[0];
+    for (int i = 0; i < N; i++) {
+        sum += data[i];
+        if (data[i] > maxV) maxV = data[i];
+        if (data[i] < minV) minV = data[i];
+    }
+    double avg = sum / N;
+ 
+    cout << "Average = " << avg << endl;
+    cout << "Maximum = " << maxV << endl;
+    cout << "Minimum = " << minV << endl;
+ 
+    ofstream outFile("below_avg.txt");
+    int count = 0;
+    for (int i = 0; i < N; i++) {
+        if (data[i] < avg) {
+            outFile << data[i] << endl;
+            count++;
+        }
+    }
+    outFile.close();
+ 
+    cout << count << " values below average written to below_avg.txt" << endl;
+    return 0;
+}
+
+Marking guide: File open with check (6) · reading into array (6) · average (6) · max and min (8) · printing (4) · second loop writing below-average values (8) · count (2)
+
+Question 8 – MATLAB Data Processing (40 marks)
+Write MATLAB code that:
+•	loads a CSV file "power.csv" containing two columns: time (hours) and power (kW)
+•	plots power vs. time
+•	computes the moving average (window size 5) and overlays it on the plot
+•	computes the total energy used in kWh using trapz
+•	prints the maximum power and the time at which it occurs
+
+Model solution:
+data  = readmatrix('power.csv');     % or csvread('power.csv')
+time  = data(:, 1);
+power = data(:, 2);
+ 
+pAvg = movmean(power, 5);
+ 
+plot(time, power, 'b.-');
+hold on;
+plot(time, pAvg, 'r-', 'LineWidth', 2);
+xlabel('Time (h)');
+ylabel('Power (kW)');
+title('Power consumption');
+legend('Measured', 'Moving average (5)');
+grid on;
+hold off;
+ 
+energy = trapz(time, power);         % kWh
+ 
+[pMax, iMax] = max(power);
+ 
+fprintf('Total energy = %.2f kWh\n', energy);
+fprintf('Maximum power = %.2f kW at t = %.2f h\n', pMax, time(iMax));
+
+Marking guide: Reading CSV and splitting columns (8) · plot (6) · movmean (8) · overlay with legend (4) · trapz with time vector (8) · max with index and print (6)
+
