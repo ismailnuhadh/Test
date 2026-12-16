@@ -349,3 +349,357 @@ fprintf('Maximum power = %.2f kW at t = %.2f h\n', pMax, time(iMax));
 
 Marking guide: Reading CSV and splitting columns (8) · plot (6) · movmean (8) · overlay with legend (4) · trapz with time vector (8) · max with index and print (6)
 
+
+
+
+
+
+
+
+
+
+
+
+
+TEST 2
+
+
+
+
+
+
+
+
+Each question carries 2 marks.
+
+1)	Write a C++ statement that computes the area of a circle of radius r.
+double area = 3.14159 * r * r;
+
+2)	Write MATLAB code to create a vector t from 0 to 10 with step 0.05
+t = 0:0.05:10;
+
+3)	Write a C++ for loop that prints the even integers from 2 to 40.
+for (int i = 2; i <= 40; i += 2)
+    cout << i << endl;
+
+4)	Write MATLAB code to compute the value of the polynomial p(x) = 2x^3 + x^2 – 4x + 3 at x = 5.
+p = [2 1 -4 3];
+y = polyval(p, 5)      % y = 258
+
+5)	Write a C++ array declaration that stores 40 double values.
+double values[40];
+
+6)	Write MATLAB code to solve the system A*x = b where A = [3 2; 1 5] and b = [7; 9].
+A = [3 2; 1 5];
+b = [7; 9];
+x = A \ b
+
+7)	Write a C++ function prototype for a function that returns the maximum value in an array of integers.
+int findMax(int arr[], int n);
+
+8)	Write MATLAB code to plot y = cos(x) for −π ≤ x ≤ π.
+x = linspace(-pi, pi, 200);
+plot(x, cos(x))
+
+9)	Write a C++ statement that opens a file named "results.txt" for writing.
+ofstream outFile("results.txt");
+
+10)	Write MATLAB code to compute the roots of the polynomial x^3 – 2x^2 – 5x + 6
+r = roots([1 -2 -5 6])     % roots: 3, -2, 1
+
+
+SECTION B (40 marks)
+Answer All Questions in this section
+
+Question 1 – C++ Resistor Network Calculator (10 marks)
+Write a complete C++ program that:
+•	reads three resistor values R1, R2, R3 from the user
+•	checks that all three values are positive
+•	computes the equivalent resistance in series and in parallel
+•	prints both equivalent resistances
+
+Model solution:
+#include <iostream>
+using namespace std;
+ 
+int main() {
+    double r1, r2, r3;
+    cout << "Enter three resistor values (ohms): ";
+    cin >> r1 >> r2 >> r3;
+ 
+    if (r1 <= 0 || r2 <= 0 || r3 <= 0) {
+        cout << "Error: resistor values must be positive." << endl;
+        return 1;
+    }
+ 
+    double rSeries = r1 + r2 + r3;
+    double rParallel = 1.0 / (1.0 / r1 + 1.0 / r2 + 1.0 / r3);
+ 
+    cout << "Series equivalent   = " << rSeries << " ohms" << endl;
+    cout << "Parallel equivalent = " << rParallel << " ohms" << endl;
+ 
+    if (rParallel < r1 && rParallel < r2 && rParallel < r3)
+        cout << "Parallel value is smaller than every resistor (as expected)." << endl;
+    return 0;
+}
+
+Marking guide: Input (2) · validation (2) · series formula (2) · parallel formula 1/(1/R1+1/R2+1/R3) (3) · output (1)
+
+Question 2 – MATLAB Polynomial Plotting (10 marks)
+Write MATLAB code that:
+•	defines the polynomial f(x) = x³ − 7x + 6
+•	evaluates it for x = -4:0.1:3
+•	plots the graph with labels and grid
+•	marks the roots on the plot using red circles
+
+Model solution:
+p = [1 0 -7 6];            % f(x) = x^3 - 7x + 6 (note the 0 for x^2)
+x = -4:0.1:3;
+y = polyval(p, x);
+ 
+r = roots(p);              % roots: -3, 2, 1
+ 
+plot(x, y, 'b-', 'LineWidth', 1.5);
+hold on;
+plot(r, zeros(size(r)), 'ro', 'MarkerSize', 8, 'LineWidth', 2);
+xlabel('x');
+ylabel('f(x)');
+title('f(x) = x^3 - 7x + 6');
+grid on;
+hold off;
+
+Marking guide: Coefficient vector incl. 0 term (2) · polyval over range (2) · roots (2) · plot with labels/grid (2) · red circles at roots (2)
+
+Question 3 – C++ Arrays and Functions (10 marks)
+Write a C++ program that:
+•	stores 8 current readings in an array
+•	uses a function double average(double arr[], int n) to find the average
+•	uses a function int countAbove(double arr[], int n, double threshold) to count readings above the average
+•	prints both values
+
+Model solution:
+#include <iostream>
+using namespace std;
+ 
+double average(double arr[], int n) {
+    double sum = 0;
+    for (int i = 0; i < n; i++)
+        sum += arr[i];
+    return sum / n;
+}
+ 
+int countAbove(double arr[], int n, double threshold) {
+    int count = 0;
+    for (int i = 0; i < n; i++)
+        if (arr[i] > threshold)
+            count++;
+    return count;
+}
+ 
+int main() {
+    double current[8] = {2.4, 3.1, 2.8, 3.6, 2.2, 3.9, 3.0, 2.6};
+ 
+    double avg = average(current, 8);
+    int above = countAbove(current, 8, avg);
+ 
+    cout << "Average current = " << avg << " A" << endl;
+    cout << "Readings above average = " << above << endl;
+    return 0;
+}
+
+Marking guide: Array initialisation (2) · average function (3) · countAbove function (3) · calls and output (2)
+
+Question 4 – MATLAB Linear Systems (10 marks)
+Write MATLAB code that:
+•	defines the system
+3x + 2y = 12,  x − y = −1
+•	solves it using matrix division
+•	displays the solution, plots the two lines on the same graph and marks the intersection point
+
+Model solution:
+A = [3 2; 1 -1];
+b = [12; -1];
+sol = A \ b;               % sol = [2; 3]
+fprintf('x = %.2f, y = %.2f\n', sol(1), sol(2));
+ 
+x = -2:0.1:6;
+y1 = (12 - 3*x) / 2;       % from 3x + 2y = 12
+y2 = x + 1;                % from x - y = -1
+ 
+plot(x, y1, 'b', x, y2, 'g', 'LineWidth', 1.5);
+hold on;
+plot(sol(1), sol(2), 'ro', 'MarkerSize', 10, 'LineWidth', 2);
+xlabel('x'); ylabel('y');
+legend('3x + 2y = 12', 'x - y = -1', 'Intersection');
+grid on;
+hold off;
+
+Marking guide: A and b (2) · A\b (2) · display (1) · rearranging both lines for y (2) · plot both lines (2) · mark intersection (1)
+
+SECTION C (40 marks)
+Answer ONE question.
+
+Question 5 – C++ File Processing & Computation (40 marks)
+Write a C++ program that:
+•	reads 40 temperature values from a file "temps.txt"
+•	stores them in an array
+•	computes the average, maximum, and minimum
+•	counts how many readings are above 30 °C
+•	writes the results to "summary.txt"
+•	prints “Processing complete”
+
+Model solution:
+#include <iostream>
+#include <fstream>
+using namespace std;
+ 
+int main() {
+    const int N = 40;
+    double temp[N];
+ 
+    ifstream inFile("temps.txt");
+    if (!inFile) {
+        cout << "Error: cannot open temps.txt" << endl;
+        return 1;
+    }
+    for (int i = 0; i < N; i++)
+        inFile >> temp[i];
+    inFile.close();
+ 
+    double sum = 0, maxT = temp[0], minT = temp[0];
+    int countHot = 0;
+    for (int i = 0; i < N; i++) {
+        sum += temp[i];
+        if (temp[i] > maxT) maxT = temp[i];
+        if (temp[i] < minT) minT = temp[i];
+        if (temp[i] > 30.0) countHot++;
+    }
+    double avg = sum / N;
+ 
+    ofstream outFile("summary.txt");
+    outFile << "Average temperature = " << avg << endl;
+    outFile << "Maximum temperature = " << maxT << endl;
+    outFile << "Minimum temperature = " << minT << endl;
+    outFile << "Readings above 30 C = " << countHot << endl;
+    outFile.close();
+ 
+    cout << "Processing complete" << endl;
+    return 0;
+}
+
+Marking guide: Includes and file open with error check (6) · reading into array (6) · average (6) · max and min (8) · count above 30 (4) · writing to summary.txt (8) · final message (2)
+
+Question 6 – MATLAB Engineering Computation (40 marks)
+Write MATLAB code that:
+•	defines the projectile height function h(t) = − 4.9t² + 24.5t + 1.5
+•	computes the time of maximum height using the formula − b/(2a)
+•	computes the maximum height
+•	finds the time at which the projectile hits the ground (h = 0) using roots
+•	plots the function for t = 0:0.01:5.5
+•	marks the maximum point with a red star
+•	prints the values to the command window
+
+Model solution:
+a = -4.9;  b = 24.5;  c = 1.5;
+h = @(t) a*t.^2 + b*t + c;
+ 
+tMax = -b / (2*a);                 % 2.5 s
+hMax = h(tMax);                    % 32.125 m
+ 
+r = roots([a b c]);
+tGround = max(r);                  % positive root, about 5.06 s
+ 
+t = 0:0.01:5.5;
+plot(t, h(t), 'b-', 'LineWidth', 1.5);
+hold on;
+plot(tMax, hMax, 'r*', 'MarkerSize', 12);
+xlabel('Time t (s)');
+ylabel('Height h (m)');
+title('Projectile height');
+grid on;
+hold off;
+ 
+fprintf('Time of maximum height = %.2f s\n', tMax);
+fprintf('Maximum height         = %.3f m\n', hMax);
+fprintf('Time to hit ground     = %.2f s\n', tGround);
+
+Marking guide: Function definition with element-wise ops (6) · tMax (6) · hMax (6) · ground time with roots and correct root chosen (8) · plot with labels (6) · red star (4) · printed output (4)
+
+Question 7 – C++ Numerical Methods (40 marks)
+Write a C++ program that:
+•	stores x‑values from 0 to 6 in steps of 0.5 in an array
+•	computes the polynomial f(x) = 0.5x³ − 3x² + 4x + 2 for each x and stores it in a second array
+•	writes the results as a table to a file "funcdata.txt"
+•	prints the x‑values where f(x) is maximum and minimum
+
+Model solution:
+#include <iostream>
+#include <fstream>
+#include <iomanip>
+using namespace std;
+ 
+int main() {
+    const int N = 13;            // x = 0, 0.5, 1.0, ..., 6.0
+    double x[N], f[N];
+ 
+    for (int i = 0; i < N; i++) {
+        x[i] = i * 0.5;
+        f[i] = 0.5 * x[i] * x[i] * x[i] - 3 * x[i] * x[i] + 4 * x[i] + 2;
+    }
+ 
+    ofstream outFile("funcdata.txt");
+    outFile << setw(8) << "x" << setw(12) << "f(x)" << endl;
+    for (int i = 0; i < N; i++)
+        outFile << fixed << setprecision(2) << setw(8) << x[i]
+                << setw(12) << setprecision(4) << f[i] << endl;
+    outFile.close();
+ 
+    int iMax = 0, iMin = 0;
+    for (int i = 1; i < N; i++) {
+        if (f[i] > f[iMax]) iMax = i;
+        if (f[i] < f[iMin]) iMin = i;
+    }
+ 
+    cout << "Maximum f(x) = " << f[iMax] << " at x = " << x[iMax] << endl;
+    cout << "Minimum f(x) = " << f[iMin] << " at x = " << x[iMin] << endl;
+    return 0;
+}
+
+Marking guide: Array of x-values (6) · polynomial evaluation (8) · formatted file output (10) · max search (6) · min search (6) · printed results (4)
+
+Question 8 – MATLAB Data Analysis (40 marks)
+Write MATLAB code that:
+•	loads a vector v of voltage measurements from "voltage.mat"
+•	computes the mean, standard deviation and RMS value
+•	plots the voltage vs. sample number
+•	draws horizontal lines at the mean and at mean ± one standard deviation
+•	computes and displays how many samples lie above mean + one standard deviation
+
+Model solution:
+load('voltage.mat');               % loads vector v
+ 
+n = 1:length(v);
+vMean = mean(v);
+vStd  = std(v);
+vRMS  = sqrt(mean(v.^2));
+ 
+plot(n, v, 'b.-');
+hold on;
+yline(vMean, 'k-', 'Mean');
+yline(vMean + vStd, 'r--', 'Mean + SD');
+yline(vMean - vStd, 'r--', 'Mean - SD');
+xlabel('Sample number');
+ylabel('Voltage (V)');
+title('Voltage measurements');
+grid on;
+hold off;
+ 
+countHigh = sum(v > vMean + vStd);
+ 
+fprintf('Mean = %.3f V\n', vMean);
+fprintf('Standard deviation = %.3f V\n', vStd);
+fprintf('RMS  = %.3f V\n', vRMS);
+fprintf('Samples above mean + SD = %d\n', countHigh);
+
+Marking guide: Load (4) · mean and std (6) · RMS = sqrt(mean(v.^2)) (8) · plot with labels (6) · three horizontal lines (8) · logical count (6) · output (2). Accept plot([1 length(v)],[m m]) instead of yline.
+
